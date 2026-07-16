@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Brand palette — sourced from the official Good Work logo guide (gold
+ * #CCAA2C + deep green #154724, plus the four secondary swatches). Every
+ * derived shade below is chosen to clear WCAG AA (4.5:1 for text, 3:1 for
+ * large/decorative text and UI components) — see the "red"/"gold" split:
+ * pure gold fails as text on the light background (2.17:1), so it's kept
+ * as a fill-only color (buttons, icon marks, underlines, selection) while
+ * a darkened "text-safe" tint of it (--color-red, kept as the historical
+ * variable name) carries the accent-text role (links, active nav, labels).
+ */
+@theme {
+  --color-cream: #fbfbf9;
+  --color-cream-light: #ffffff;
+  --color-ink: #154724;
+  --color-ink-2: #10351b;
+  --color-gold: #ccaa2c;
+  --color-red: #7e691b;
+  --color-border: #e0dfd0;
+  --color-brown-1: #4e4f4f;
+  --color-brown-2: #686969;
+  --color-brown-3: #2f2f2f;
+  --color-brown-4: #717272;
+  --color-brown-5: #7f8080;
+  --color-tan: #969379;
+  --font-sans: var(--font-figtree);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base resets belong in Tailwind's own "base" layer — Tailwind v4 renders
+   utility classes in @layer utilities, and CSS cascade-layer rules always
+   lose to *unlayered* rules of any specificity. An unlayered `a { color:
+   inherit }` here would silently beat every text-color utility applied to
+   a <Link>/<a> (e.g. text-ink, text-red), since Tailwind's own utilities
+   are layered and this wouldn't be. */
+@layer base {
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-figtree), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details[open] .faq-plus {
+    transform: rotate(45deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Single site-wide focus indicator so every interactive element gets a
+   visible, on-brand ring. The default (green) reads clearly against the
+   light page background (10.3:1) and against white card/button surfaces.
+   Inside a dark-green section (.dark-surface), green-on-green would be
+   invisible, so those sections override to gold (4.8:1 against the green
+   backdrop). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.dark-surface :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-pop {
+  animation: pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
