@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DUBAI_OFFICES, POLAND_OFFICES } from "@/lib/offices";
 
 export default function Footer() {
   return (
@@ -31,11 +32,31 @@ export default function Footer() {
             Get in touch
           </div>
           <div className="flex flex-col gap-2.5 text-[15px] text-brown-3">
-            <a href="mailto:info@goodwork4u">info@goodwork4u</a>
-            <span>Dubai, UAE</span>
-            <span>Poland</span>
+            <a href="mailto:info@goodwork4u.com">info@goodwork4u.com</a>
           </div>
         </div>
+        {[
+          { region: "Dubai, UAE", offices: DUBAI_OFFICES },
+          { region: "Poland", offices: POLAND_OFFICES },
+        ].map((group) => (
+          <div key={group.region} className="max-w-[260px]">
+            <div className="mb-3.5 text-[12.5px] font-bold uppercase tracking-[.1em] text-brown-4">
+              {group.region}
+            </div>
+            <div className="flex flex-col gap-3.5">
+              {group.offices.map((office) => (
+                <address key={office.name} className="text-[14px] not-italic leading-relaxed text-brown-3">
+                  <span className="block font-semibold">{office.name}</span>
+                  {office.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="w-full pt-2.5 text-[13px] text-brown-4">

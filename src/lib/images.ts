@@ -61,6 +61,7 @@ export const images = {
   gallery4: unsplash(PHOTO.tractorField, 500, 380),
   gallery5: unsplash(PHOTO.officeMeetingDiverse, 500, 380),
   gallery6: unsplash(PHOTO.truckHighway, 900, 380),
+  gallery7: unsplash(PHOTO.openSuitcase, 900, 380),
 
   testimonial1: unsplash(PHOTO.manPortraitSmiling, 200, 200),
   testimonial2: unsplash(PHOTO.womanPortraitSmiling, 200, 200),

@@ -364,11 +364,13 @@ export default function Home() {
               image: images.officeDubai,
               title: "DUBAI, UAE",
               body: "Your first meeting, interviews, and Gulf-side documents.",
+              location: "Downtown Business Center, Sheikh Zayed Road",
             },
             {
               image: images.officePoland,
               title: "POLAND",
               body: "Employer liaison, permits, and support once you arrive.",
+              location: "Bydgoszcz · Olsztyn",
             },
           ].map((office, i) => (
             <Reveal key={office.title} delay={i * 120}>
@@ -387,6 +389,7 @@ export default function Home() {
                 <div className="absolute bottom-0 left-0 p-[30px] text-white">
                   <div className="mb-1.5 font-bold tracking-[.04em]">{office.title}</div>
                   <p className="max-w-[320px] text-[14.5px] opacity-[.88]">{office.body}</p>
+                  <div className="mt-2.5 text-[13px] font-semibold opacity-[.75]">{office.location}</div>
                 </div>
               </div>
             </Reveal>
@@ -427,17 +430,19 @@ export default function Home() {
               </div>
             </ClipReveal>
           ))}
-          <ClipReveal delay={300} className="col-span-2 overflow-hidden rounded-[14px]">
-            <div className="relative h-full w-full">
-              <Image
-                src={images.gallery6}
-                alt="Gallery photo"
-                fill
-                sizes="(min-width: 640px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-          </ClipReveal>
+          {[images.gallery6, images.gallery7].map((src, i) => (
+            <ClipReveal key={src} delay={300 + i * 60} className="col-span-2 overflow-hidden rounded-[14px]">
+              <div className="relative h-full w-full">
+                <Image
+                  src={src}
+                  alt="Gallery photo"
+                  fill
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </ClipReveal>
+          ))}
         </div>
       </section>
 

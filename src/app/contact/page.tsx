@@ -3,6 +3,7 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import ContactForm from "@/components/ContactForm";
 import { images } from "@/lib/images";
+import { DUBAI_OFFICES, POLAND_OFFICES } from "@/lib/offices";
 
 export const metadata: Metadata = {
   title: "Contact — Good Work",
@@ -50,14 +51,14 @@ export default function ContactPage() {
 
           <Reveal delay={240} className="mt-[34px] flex flex-col gap-3.5">
             <a
-              href="mailto:info@goodwork4u"
+              href="mailto:info@goodwork4u.com"
               className="flex items-center justify-between rounded-xl border border-border px-5 py-[18px]"
             >
               <div>
                 <div className="text-[12.5px] font-semibold uppercase tracking-[.06em] text-brown-4">
                   Email us
                 </div>
-                <div className="mt-1 text-base font-semibold">info@goodwork4u</div>
+                <div className="mt-1 text-base font-semibold">info@goodwork4u.com</div>
               </div>
               <span>→</span>
             </a>
@@ -76,7 +77,7 @@ export default function ContactPage() {
                 />
                 <div className="absolute bottom-0 left-0 p-4 text-white">
                   <div className="text-[13.5px] font-bold">Dubai, UAE</div>
-                  <div className="text-xs opacity-80">Address to be added</div>
+                  <div className="text-xs opacity-80">Sheikh Zayed Road</div>
                 </div>
               </div>
               <div className="relative h-[130px] overflow-hidden rounded-xl">
@@ -93,9 +94,34 @@ export default function ContactPage() {
                 />
                 <div className="absolute bottom-0 left-0 p-4 text-white">
                   <div className="text-[13.5px] font-bold">Poland</div>
-                  <div className="text-xs opacity-80">Address to be added</div>
+                  <div className="text-xs opacity-80">Bydgoszcz · Olsztyn</div>
                 </div>
               </div>
+            </div>
+            <div className="rounded-xl border border-border px-5 py-[18px]">
+              {[
+                { region: "Dubai, UAE", offices: DUBAI_OFFICES },
+                { region: "Poland", offices: POLAND_OFFICES },
+              ].map((group, gi) => (
+                <div key={group.region} className={gi > 0 ? "mt-5 border-t border-border pt-5" : ""}>
+                  <div className="text-[12.5px] font-semibold uppercase tracking-[.06em] text-brown-4">
+                    {group.region}
+                  </div>
+                  <div className="mt-2 flex flex-col gap-3.5">
+                    {group.offices.map((office) => (
+                      <address key={office.name} className="text-[14.5px] not-italic leading-relaxed text-brown-1">
+                        <span className="font-semibold text-ink">{office.name}</span>
+                        {office.note && <span className="text-brown-4"> ({office.note})</span>}
+                        {office.lines.map((line) => (
+                          <span key={line} className="block">
+                            {line}
+                          </span>
+                        ))}
+                      </address>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </Reveal>
         </div>
